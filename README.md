@@ -35,6 +35,10 @@ It is **not another agent framework**. It is a simple way to describe, export, v
 
 ## Core idea
 
+AR OS is not just agent status. It also models the communication loop between humans and agents: goals, clarifications, plans, approvals, escalations, reports, and audit trails.
+
+See [`docs/operator-communication.md`](docs/operator-communication.md) for the operator communication model.
+
 AR OS models an AI agent system as an organization:
 
 ```text
@@ -73,7 +77,7 @@ The operator sees:
 ```text
 schemas/               JSON Schemas for AR OS files
 examples/              Minimal, Hermes-style, and OpenClaw-style examples
-docs/                  Operating model and concepts
+docs/                  Operating model, communication model, and concepts
 connectors/            Connector notes for agent systems
 ```
 
