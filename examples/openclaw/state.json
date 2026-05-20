@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "0.1.0",
+  "updatedAt": "2026-05-20T10:10:00Z",
+  "workspace": {
+    "id": "openclaw-office",
+    "name": "OpenClaw Virtual Office",
+    "description": "Example mapping for a DeskRPG-style OpenClaw multi-agent office."
+  },
+  "summary": {
+    "active": 2,
+    "waiting": 2,
+    "blocked": 1,
+    "risk": 1,
+    "approval": 1
+  },
+  "departments": [
+    {
+      "id": "planning-room",
+      "name": "Planning Room",
+      "agents": [
+        {
+          "id": "planner-avatar",
+          "name": "Planner Avatar",
+          "role": "Breaks user goals into work packages",
+          "status": "active",
+          "project": "DeskRPG Office",
+          "currentTask": "Prepare the next work package",
+          "lastActivity": "2026-05-20T10:09:00Z",
+          "riskLevel": "low",
+          "approvalRequired": false,
+          "metadata": {
+            "room": "planning-room",
+            "avatar": "planner"
+          }
+        }
+      ]
+    },
+    {
+      "id": "build-room",
+      "name": "Build Room",
+      "agents": [
+        {
+          "id": "builder-avatar",
+          "name": "Builder Avatar",
+          "role": "Builds artifacts from approved plans",
+          "status": "active",
+          "project": "DeskRPG Office",
+          "currentTask": "Create a widget-style macOS UI prototype",
+          "lastActivity": "2026-05-20T10:08:00Z",
+          "riskLevel": "none",
+          "approvalRequired": false,
+          "metadata": {
+            "room": "build-room",
+            "avatar": "builder"
+          }
+        }
+      ]
+    },
+    {
+      "id": "review-room",
+      "name": "Review Room",
+      "agents": [
+        {
+          "id": "reviewer-avatar",
+          "name": "Reviewer Avatar",
+          "role": "Reviews completed work",
+          "status": "blocked",
+          "project": "DeskRPG Office",
+          "currentTask": "Waiting for build artifact",
+          "lastActivity": "2026-05-20T10:02:00Z",
+          "riskLevel": "medium",
+          "approvalRequired": false,
+          "metadata": {
+            "room": "review-room",
+            "avatar": "reviewer"
+          }
+        }
+      ]
+    }
+  ],
+  "approvals": [
+    {
+      "id": "approval-openclaw-001",
+      "title": "Adopt AR OS export format",
+      "reason": "Exporting state.json and events.jsonl lets external viewers render the OpenClaw office.",
+      "risk": "low",
+      "recommendedAction": "approve",
+      "status": "pending"
+    }
+  ],
+  "risks": [
+    {
+      "id": "risk-openclaw-001",
+      "title": "Visual status may drift from runtime truth",
+      "severity": "medium",
+      "description": "The connector should update AR OS state from actual runtime data instead of UI-only assumptions.",
+      "status": "open"
+    }
+  ]
+}

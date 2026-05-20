@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "0.1.0",
+  "updatedAt": "2026-05-20T10:05:00Z",
+  "workspace": {
+    "id": "hermes-local",
+    "name": "Hermes Local Agent Office",
+    "description": "Example mapping for Hermes Agent sessions, delegated workers, and scheduled jobs."
+  },
+  "summary": {
+    "active": 3,
+    "waiting": 1,
+    "blocked": 0,
+    "risk": 1,
+    "approval": 2
+  },
+  "departments": [
+    {
+      "id": "strategy",
+      "name": "Strategy / Planning",
+      "agents": [
+        {
+          "id": "hermes-main",
+          "name": "Hermes Main Agent",
+          "role": "Operator-facing planner and orchestrator",
+          "status": "active",
+          "project": "Agent Resource OS",
+          "currentTask": "Draft public repository and protocol files",
+          "lastActivity": "2026-05-20T10:04:00Z",
+          "riskLevel": "low",
+          "approvalRequired": false,
+          "metadata": {
+            "runtime": "hermes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "development",
+      "name": "Development / Implementation",
+      "agents": [
+        {
+          "id": "delegate-worker-001",
+          "name": "Delegate Worker 001",
+          "role": "Focused implementation worker",
+          "status": "active",
+          "project": "Agent Resource OS",
+          "currentTask": "Prepare schemas and examples",
+          "lastActivity": "2026-05-20T10:03:00Z",
+          "riskLevel": "none",
+          "approvalRequired": false,
+          "metadata": {
+            "runtime": "hermes.delegate_task"
+          }
+        }
+      ]
+    },
+    {
+      "id": "operations",
+      "name": "Operations / Documentation",
+      "agents": [
+        {
+          "id": "cron-monitor",
+          "name": "Cron Monitor",
+          "role": "Scheduled status checker",
+          "status": "waiting",
+          "project": "Agent Resource OS",
+          "currentTask": "Waiting for scheduled run",
+          "lastActivity": "2026-05-20T09:30:00Z",
+          "riskLevel": "unknown",
+          "approvalRequired": false,
+          "metadata": {
+            "runtime": "hermes.cronjob"
+          }
+        }
+      ]
+    }
+  ],
+  "approvals": [
+    {
+      "id": "approval-hermes-001",
+      "title": "Publish the AR OS repository publicly",
+      "reason": "Public visibility is needed to test interest from Hermes and OpenClaw users.",
+      "risk": "low",
+      "recommendedAction": "approve",
+      "status": "pending"
+    },
+    {
+      "id": "approval-hermes-002",
+      "title": "Keep Hermes automation out of the App Store build initially",
+      "reason": "Direct automation features may create App Store review risk.",
+      "risk": "medium",
+      "recommendedAction": "approve",
+      "status": "pending"
+    }
+  ],
+  "risks": [
+    {
+      "id": "risk-hermes-001",
+      "title": "Connector may expose private logs",
+      "severity": "medium",
+      "description": "Hermes connector implementations should summarize activity and avoid writing secrets or private message bodies.",
+      "status": "open"
+    }
+  ]
+}

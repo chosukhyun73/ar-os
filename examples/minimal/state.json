@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "0.1.0",
+  "updatedAt": "2026-05-20T10:00:00Z",
+  "workspace": {
+    "id": "local-agent-office",
+    "name": "Local Agent Office",
+    "description": "A minimal AR OS workspace for testing viewers and connectors."
+  },
+  "summary": {
+    "active": 2,
+    "waiting": 1,
+    "blocked": 1,
+    "risk": 1,
+    "approval": 1
+  },
+  "departments": [
+    {
+      "id": "strategy",
+      "name": "Strategy / Planning",
+      "agents": [
+        {
+          "id": "chief-strategist",
+          "name": "Chief Strategist",
+          "role": "Plans work and decides next steps",
+          "status": "active",
+          "project": "AR Studio",
+          "currentTask": "Define the usable MVP",
+          "lastActivity": "2026-05-20T09:55:00Z",
+          "riskLevel": "low",
+          "approvalRequired": false
+        }
+      ]
+    },
+    {
+      "id": "development",
+      "name": "Development / Implementation",
+      "agents": [
+        {
+          "id": "macos-builder",
+          "name": "macOS Builder",
+          "role": "Builds the SwiftUI command center",
+          "status": "waiting",
+          "project": "AR Studio",
+          "currentTask": "Waiting for product spec approval",
+          "lastActivity": "2026-05-20T09:50:00Z",
+          "riskLevel": "none",
+          "approvalRequired": true
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "name": "QA / Verification",
+      "agents": [
+        {
+          "id": "verification-agent",
+          "name": "Verification Agent",
+          "role": "Checks build, schemas, and smoke tests",
+          "status": "blocked",
+          "project": "AR Studio",
+          "currentTask": "Cannot verify app until first build exists",
+          "lastActivity": "2026-05-20T09:48:00Z",
+          "riskLevel": "medium",
+          "approvalRequired": false
+        }
+      ]
+    }
+  ],
+  "approvals": [
+    {
+      "id": "approval-001",
+      "title": "Use SwiftUI for the macOS MVP",
+      "reason": "A native SwiftUI app is better for a menu bar and floating widget experience on macOS.",
+      "risk": "medium",
+      "recommendedAction": "approve",
+      "status": "pending"
+    }
+  ],
+  "risks": [
+    {
+      "id": "risk-001",
+      "title": "App Store sandbox constraints",
+      "severity": "medium",
+      "description": "Direct Hermes control and broad file access may need to stay outside the App Store build.",
+      "status": "open"
+    }
+  ]
+}

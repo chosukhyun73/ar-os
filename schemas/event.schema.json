@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-resource-os.dev/schemas/event.schema.json",
+  "title": "AR OS Event",
+  "description": "One append-only event line in events.jsonl.",
+  "type": "object",
+  "required": ["time", "level", "message"],
+  "additionalProperties": false,
+  "properties": {
+    "time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "level": {
+      "type": "string",
+      "enum": ["debug", "info", "warning", "error", "critical"]
+    },
+    "agent": {
+      "type": "string"
+    },
+    "department": {
+      "type": "string"
+    },
+    "project": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

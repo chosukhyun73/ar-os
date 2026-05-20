@@ -1,0 +1,3 @@
+{"time":"2026-05-20T10:06:00Z","level":"info","agent":"Planner Avatar","department":"planning-room","project":"DeskRPG Office","message":"Created the next work package."}
+{"time":"2026-05-20T10:08:00Z","level":"info","agent":"Builder Avatar","department":"build-room","project":"DeskRPG Office","message":"Started building the macOS widget-style UI prototype."}
+{"time":"2026-05-20T10:09:00Z","level":"warning","agent":"Reviewer Avatar","department":"review-room","project":"DeskRPG Office","message":"Review is blocked until a build artifact exists."}

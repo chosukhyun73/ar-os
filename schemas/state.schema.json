@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-resource-os.dev/schemas/state.schema.json",
+  "title": "AR OS State",
+  "description": "Current snapshot of an Agent Resource OS workspace.",
+  "type": "object",
+  "required": ["schemaVersion", "workspace", "summary", "departments", "approvals", "risks"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^0\\.1\\.0$"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "workspace": {
+      "type": "object",
+      "required": ["id", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["active", "waiting", "blocked", "risk", "approval"],
+      "additionalProperties": false,
+      "properties": {
+        "active": { "type": "integer", "minimum": 0 },
+        "waiting": { "type": "integer", "minimum": 0 },
+        "blocked": { "type": "integer", "minimum": 0 },
+        "risk": { "type": "integer", "minimum": 0 },
+        "approval": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "departments": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/department" }
+    },
+    "approvals": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/approval" }
+    },
+    "risks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/risk" }
+    }
+  },
+  "$defs": {
+    "department": {
+      "type": "object",
+      "required": ["id", "name", "agents"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "agents": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/agent" }
+        }
+      }
+    },
+    "agent": {
+      "type": "object",
+      "required": ["id", "name", "role", "status", "riskLevel", "approvalRequired"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "role": { "type": "string", "minLength": 1 },
+        "status": {
+          "type": "string",
+          "enum": ["active", "waiting", "blocked", "risk", "inactive", "unknown"]
+        },
+        "project": { "type": "string" },
+        "currentTask": { "type": "string" },
+        "lastActivity": { "type": "string" },
+        "riskLevel": {
+          "type": "string",
+          "enum": ["none", "low", "medium", "high", "critical", "unknown"]
+        },
+        "approvalRequired": { "type": "boolean" },
+        "metadata": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "required": ["id", "title", "reason", "recommendedAction", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1 },
+        "risk": {
+          "type": "string",
+          "enum": ["none", "low", "medium", "high", "critical", "unknown"]
+        },
+        "recommendedAction": { "type": "string", "minLength": 1 },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected", "deferred", "unknown"]
+        },
+        "metadata": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    },
+    "risk": {
+      "type": "object",
+      "required": ["id", "title", "severity", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "severity": {
+          "type": "string",
+          "enum": ["low", "medium", "high", "critical", "unknown"]
+        },
+        "description": { "type": "string", "minLength": 1 },
+        "status": {
+          "type": "string",
+          "enum": ["open", "acknowledged", "resolved", "unknown"]
+        },
+        "metadata": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    }
+  }
+}
